@@ -1,0 +1,126 @@
+<div class="leave-wrapper">
+
+  <div class="container py-5">
+
+    <!-- PAGE HEADER -->
+    <div class="position-relative mb-5">
+
+  <!-- Logout Button (Top Left) -->
+  <button class="btn btn-danger position-absolute top-0 end-0 m-3" (click)="logOut()">
+    Logout
+  </button>
+
+  <!-- Centered Header Content -->
+  <div class="page-header text-center">
+    <h1 class="fw-bold">Leave Types Management</h1>
+    <p class="text-muted">Manage employee leave categories efficiently</p>
+  </div>
+
+</div>
+
+    <!-- FORM SECTION -->
+    <div class="form-card mb-5">
+
+      <div class="form-header">
+        <h4>{{ isEditMode ? 'Edit Leave Type' : 'Create Leave Type' }}</h4>
+      </div>
+
+      <form [formGroup]="leaveTypeForm" (ngSubmit)="onSubmit()">
+
+        <div class="row g-4">
+
+          <div class="col-md-4">
+            <label>Leave Name</label>
+            <div class="input-group custom-input">
+              <span class="input-icon">📝</span>
+              <input type="text"
+                     placeholder="e.g Casual Leave"
+                     formControlName="name">
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <label>Description</label>
+            <div class="input-group custom-input">
+              <span class="input-icon">📄</span>
+              <input type="text"
+                     placeholder="Short description"
+                     formControlName="description">
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <label>Total Allowed Days</label>
+            <div class="input-group custom-input">
+              <span class="input-icon">📅</span>
+              <input type="number"
+                     placeholder="10"
+                     formControlName="totalAllowedDays">
+            </div>
+          </div>
+
+        </div>
+
+        <div class="form-buttons mt-5">
+          <button type="submit" class="btn-primary-custom">
+            {{ isEditMode ? 'Update' : 'Create' }}
+          </button>
+
+          <button type="button"
+                  class="btn-secondary-custom"
+                  (click)="resetForm()">
+            Reset
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+
+    <!-- LEAVE TYPES SECTION -->
+    <div class="section-title mb-4">
+      <h4>Existing Leave Types</h4>
+    </div>
+
+    <div class="row g-4">
+
+      <div *ngFor="let leave of getLeaveData" class="col-md-4">
+        <div class="leave-card">
+
+          <div class="leave-card-top">
+            <h5>{{ leave.name }}</h5>
+            <span class="days-badge">
+              {{ leave.totalAllowedDays }} Days
+            </span>
+          </div>
+
+          <p class="leave-description">
+            {{ leave.description || 'No description provided.' }}
+          </p>
+
+          <div class="leave-actions">
+            <button class="edit-btn" (click)="edit(leave)">
+              Edit
+            </button>
+            <button class="delete-btn" (click)="delete(leave.id)">
+              Delete
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- EMPTY STATE -->
+      <div *ngIf="!getLeaveData?.length" class="col-12">
+        <div class="empty-state">
+          <div class="empty-icon">📂</div>
+          <h5>No Leave Types Found</h5>
+          <p>Create your first leave type to get started.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

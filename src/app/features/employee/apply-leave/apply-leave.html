@@ -1,0 +1,62 @@
+<div class="container mt-4" style="max-width:600px;">
+
+  <h3>Apply for Leave</h3>
+
+  <form [formGroup]="leaveForm" (ngSubmit)="onSubmit()">
+<div class="mb-3">
+  <label>Leave Type</label>
+  <select class="form-control" formControlName="leaveTypeId">
+    <option [value]="null">Select Leave Type</option>
+    <option value="Employee">Employee</option>
+    <option value="Admin">Admin</option>
+  </select>
+  <small class="text-danger" *ngIf="leaveForm.get('leaveTypeId')?.touched && leaveForm.get('leaveTypeId')?.invalid">
+    Please select leave type
+  </small>
+</div>
+    <!-- Leave Type -->
+    <!-- <div class="mb-3">
+      <label>Leave Type</label>
+      <select class="form-control" formControlName="leaveTypeId">
+        <option [value]="null">Select Leave Type</option>
+        <option *ngFor="let type of leaveTypes" [value]="type.id">
+          {{ type.name }}
+        </option>
+      </select>
+      <small class="text-danger" *ngIf="leaveForm.get('leaveTypeId')?.touched && leaveForm.get('leaveTypeId')?.invalid">
+        Please select leave type
+      </small>
+    </div> -->
+
+    <!-- From Date -->
+    <div class="mb-3">
+      <label>From Date</label>
+      <input type="date" class="form-control" formControlName="fromDate">
+      <small class="text-danger" *ngIf="leaveForm.get('fromDate')?.touched && leaveForm.get('fromDate')?.invalid">
+        From Date is required
+      </small>
+    </div>
+
+    <!-- To Date -->
+    <div class="mb-3">
+      <label>To Date</label>
+      <input type="date" class="form-control" formControlName="toDate">
+      <small class="text-danger" *ngIf="leaveForm.get('toDate')?.touched && leaveForm.get('toDate')?.invalid">
+        To Date is required
+      </small>
+    </div>
+
+    <!-- Reason -->
+    <div class="mb-3">
+      <label>Reason</label>
+      <textarea class="form-control" formControlName="reason" rows="3"></textarea>
+      <small class="text-danger" *ngIf="leaveForm.get('reason')?.touched && leaveForm.get('reason')?.invalid">
+        Reason is required
+      </small>
+    </div>
+
+    <button class="btn btn-primary w-100" [disabled]="isSubmitting">
+      {{ isSubmitting ? 'Submitting...' : 'Apply Leave' }}
+    </button>
+  </form>
+</div>
